@@ -1,0 +1,172 @@
+export interface GlossaryTerm {
+  term: string
+  category: 'Planet' | 'Geology' | 'Soil' | 'Topography'
+  definition: string
+}
+
+export const GLOSSARY: GlossaryTerm[] = [
+  { term: 'Aspect', category: 'Topography', definition: 'The compass direction that a slope faces, influencing sunlight, temperature and moisture.' },
+  { term: 'Asthenosphere', category: 'Geology', definition: 'The weak, ductile upper mantle beneath the lithosphere, across which tectonic plates move.' },
+  { term: 'Atmosphere', category: 'Planet', definition: 'The layer of gases held around Earth by gravity, extending from the surface to the exosphere.' },
+  { term: 'Bedrock', category: 'Geology', definition: 'Consolidated rock beneath the soil and regolith; the R horizon in a soil profile.' },
+  { term: 'Biosphere', category: 'Planet', definition: 'All living organisms and the organic matter they produce, together with the environments they occupy.' },
+  { term: 'Bulk density', category: 'Soil', definition: 'The dry mass of soil per unit volume, including pore space; usually expressed in g/cm³.' },
+  { term: 'Catena', category: 'Soil', definition: 'A sequence of soils along a slope, related by the movement of water and material down the hillside.' },
+  { term: 'Cation exchange capacity (CEC)', category: 'Soil', definition: 'The ability of soil to hold positively charged nutrient ions on clay and organic matter surfaces.' },
+  { term: 'Clay', category: 'Soil', definition: 'Mineral particles smaller than 0.002 mm; clay minerals carry charge and hold water and nutrients strongly.' },
+  { term: 'Contour interval', category: 'Topography', definition: 'The vertical elevation difference between adjacent contour lines on a map.' },
+  { term: 'Contour line', category: 'Topography', definition: 'A line on a map joining points of equal elevation above a reference datum.' },
+  { term: 'Crust', category: 'Geology', definition: 'Earth’s thin, brittle outer rocky shell, divided into continental and oceanic crust.' },
+  { term: 'Delta', category: 'Topography', definition: 'A depositional landform built where a river enters standing water and drops its sediment load.' },
+  { term: 'Deposition', category: 'Geology', definition: 'The laying down of eroded material when the transporting agent loses energy.' },
+  { term: 'Eluviation', category: 'Soil', definition: 'The downward removal of clay, iron, aluminium or organic matter from a soil horizon by water.' },
+  { term: 'Erosion', category: 'Geology', definition: 'The detachment and transport of rock, sediment or soil by water, wind, ice or gravity.' },
+  { term: 'Geosphere', category: 'Planet', definition: 'The solid Earth — crust, mantle and core — including rocks, minerals and landforms.' },
+  { term: 'Horizon', category: 'Soil', definition: 'A layer within a soil profile that differs from the layers above and below in colour, texture or composition.' },
+  { term: 'Humus', category: 'Soil', definition: 'Stable, dark, decomposed organic matter that improves soil structure, water retention and nutrient supply.' },
+  { term: 'Hydrosphere', category: 'Planet', definition: 'All water on Earth: oceans, rivers, lakes, groundwater, ice and atmospheric vapour.' },
+  { term: 'Igneous rock', category: 'Geology', definition: 'Rock formed by the cooling and crystallisation of magma or lava.' },
+  { term: 'Illuviation', category: 'Soil', definition: 'The accumulation of material moved downward from an overlying horizon into a lower one.' },
+  { term: 'Inner core', category: 'Geology', definition: 'The solid iron–nickel sphere at Earth’s centre, with a radius of about 1,220 km.' },
+  { term: 'Landform', category: 'Topography', definition: 'A recognisable feature of the land surface, such as a ridge, valley, plateau or delta.' },
+  { term: 'Leaching', category: 'Soil', definition: 'The removal of soluble materials from soil by water percolating downward.' },
+  { term: 'Lithosphere', category: 'Geology', definition: 'The rigid outer shell of Earth — crust plus uppermost mantle — broken into tectonic plates.' },
+  { term: 'Loam', category: 'Soil', definition: 'A soil texture with a roughly balanced mixture of sand, silt and clay.' },
+  { term: 'Magma', category: 'Geology', definition: 'Molten rock beneath Earth’s surface. When it reaches the surface it is called lava.' },
+  { term: 'Mantle', category: 'Geology', definition: 'The silicate layer between the crust and the outer core, about 2,890 km thick.' },
+  { term: 'Metamorphic rock', category: 'Geology', definition: 'Rock altered in the solid state by heat, pressure or chemically active fluids.' },
+  { term: 'Mineral', category: 'Geology', definition: 'A naturally occurring, inorganic solid with a defined chemical composition and crystal structure.' },
+  { term: 'Moho', category: 'Geology', definition: 'The Mohorovičić discontinuity, the boundary between Earth’s crust and mantle.' },
+  { term: 'Organic matter', category: 'Soil', definition: 'Living and dead plant, animal and microbial material in soil, including stable humus.' },
+  { term: 'Outer core', category: 'Geology', definition: 'The liquid iron–nickel layer between the mantle and the inner core, about 2,260 km thick.' },
+  { term: 'Parent material', category: 'Soil', definition: 'The rock or sediment from which a soil develops.' },
+  { term: 'Permeability', category: 'Soil', definition: 'The ease with which water or air moves through soil; governed by pore size and connectivity.' },
+  { term: 'pH', category: 'Soil', definition: 'A logarithmic scale from 0 to 14 measuring acidity (below 7) or alkalinity (above 7).' },
+  { term: 'Plate tectonics', category: 'Geology', definition: 'The theory that Earth’s lithosphere is divided into plates that move over the asthenosphere.' },
+  { term: 'Porosity', category: 'Soil', definition: 'The fraction of soil volume occupied by pores, which hold air or water.' },
+  { term: 'Relief', category: 'Topography', definition: 'The difference in elevation between the highest and lowest points of an area.' },
+  { term: 'Rock cycle', category: 'Geology', definition: 'The set of processes by which igneous, sedimentary and metamorphic rocks transform into one another over geological time.' },
+  { term: 'Salinisation', category: 'Soil', definition: 'The accumulation of soluble salts in soil, often caused by irrigation without adequate drainage.' },
+  { term: 'Sand', category: 'Soil', definition: 'Mineral particles between 0.05 and 2 mm in diameter; coarse, well-drained and low in nutrient retention.' },
+  { term: 'Sedimentary rock', category: 'Geology', definition: 'Rock formed from compacted and cemented sediment, or from minerals precipitated from solution.' },
+  { term: 'Silt', category: 'Soil', definition: 'Mineral particles between 0.002 and 0.05 mm in diameter; smooth, moisture-retaining and easily eroded.' },
+  { term: 'Slope', category: 'Topography', definition: 'The steepness of the land surface, expressed as an angle or percentage gradient.' },
+  { term: 'Soil', category: 'Soil', definition: 'A dynamic natural body of mineral particles, organic matter, water, air and living organisms at Earth’s surface.' },
+  { term: 'Soil profile', category: 'Soil', definition: 'A vertical section through soil showing its horizons from the surface to the underlying material.' },
+  { term: 'Soil structure', category: 'Soil', definition: 'The arrangement of soil particles into aggregates, and the pore space between them.' },
+  { term: 'Soil texture', category: 'Soil', definition: 'The relative proportions of sand, silt and clay particles in soil.' },
+  { term: 'Subsoil', category: 'Soil', definition: 'The layer beneath the topsoil, usually the B horizon, often enriched in clay or minerals.' },
+  { term: 'Topography', category: 'Topography', definition: 'The shape and features of the land surface, including elevation, slope, aspect and relief.' },
+  { term: 'Topsoil', category: 'Soil', definition: 'The uppermost mineral layer, usually the A horizon, richest in organic matter and biological activity.' },
+  { term: 'Weathering', category: 'Geology', definition: 'The in-place breakdown of rock by physical, chemical or biological processes, without transport.' },
+  { term: 'Watershed', category: 'Topography', definition: 'An area of land within which all water drains to a common outlet.' },
+]
+
+export interface Reference {
+  org: string
+  title: string
+  url: string
+  note: string
+  topics: string[]
+}
+
+export const REFERENCES: Reference[] = [
+  {
+    org: 'NASA',
+    title: 'Earth Observatory',
+    url: 'https://earthobservatory.nasa.gov/',
+    note: 'Satellite imagery and accessible explanations of Earth’s climate, land surface and systems.',
+    topics: ['Planet', 'Atmosphere', 'Hydrosphere'],
+  },
+  {
+    org: 'NASA Science',
+    title: 'Earth: Facts about our home planet',
+    url: 'https://science.nasa.gov/earth/facts/',
+    note: 'Reference figures for Earth’s dimensions, orbit, rotation and composition.',
+    topics: ['Planet'],
+  },
+  {
+    org: 'USGS',
+    title: 'The Interior of the Earth',
+    url: 'https://www.usgs.gov/programs/earthquake-hazards/science/interior-earth',
+    note: 'How seismic waves reveal the crust, mantle, outer core and inner core.',
+    topics: ['Interior', 'Geology'],
+  },
+  {
+    org: 'USGS',
+    title: 'The Rock Cycle',
+    url: 'https://www.usgs.gov/faqs/what-rock-cycle',
+    note: 'Concise overview of igneous, sedimentary and metamorphic processes.',
+    topics: ['Geology', 'Rock cycle'],
+  },
+  {
+    org: 'USGS',
+    title: 'Topographic Maps',
+    url: 'https://www.usgs.gov/programs/national-geospatial-program/topographic-maps',
+    note: 'How to read contours, elevation, scale and map symbols.',
+    topics: ['Topography', 'Map reading'],
+  },
+  {
+    org: 'USDA NRCS',
+    title: 'Soil Texture Guide and Calculator',
+    url: 'https://www.nrcs.usda.gov/resources/education-and-teaching-materials/soil-texture-guide',
+    note: 'Official USDA texture classes, particle-size limits and the textural triangle.',
+    topics: ['Soil texture', 'Classification'],
+  },
+  {
+    org: 'USDA NRCS',
+    title: 'Soil Survey Manual',
+    url: 'https://www.nrcs.usda.gov/resources/guides-and-instructions/soil-survey-manual',
+    note: 'Professional methods for describing soil profiles, horizons and properties.',
+    topics: ['Soil profile', 'Horizons', 'Survey'],
+  },
+  {
+    org: 'FAO',
+    title: 'Soils Portal',
+    url: 'https://www.fao.org/soils-portal/en/',
+    note: 'Global soil resources, classification, threats and conservation guidance.',
+    topics: ['Soil', 'Conservation'],
+  },
+  {
+    org: 'FAO',
+    title: 'Soil is a finite resource',
+    url: 'https://www.fao.org/soils-portal/soil-degradation-restoration/en/',
+    note: 'Context on soil degradation, erosion and the importance of soil for food production.',
+    topics: ['Soil', 'Degradation'],
+  },
+  {
+    org: 'Soil Science Society of America',
+    title: 'Soils 4 Teachers',
+    url: 'https://www.soils4teachers.org/',
+    note: 'Educational resources on soil formation, composition, biology and properties.',
+    topics: ['Soil', 'Education'],
+  },
+  {
+    org: 'National Geographic Education',
+    title: 'Soil and Earth Structure resources',
+    url: 'https://education.nationalgeographic.org/',
+    note: 'Illustrated educational articles and classroom resources on Earth systems and landforms.',
+    topics: ['Planet', 'Landforms', 'Soil'],
+  },
+  {
+    org: 'ISRIC — World Soil Information',
+    title: 'World Soil Information',
+    url: 'https://www.isric.org/',
+    note: 'Global soil data, maps and reference material on soil classification and distribution.',
+    topics: ['Soil', 'Classification'],
+  },
+  {
+    org: 'USGS',
+    title: 'Water Science School',
+    url: 'https://www.usgs.gov/special-topics/water-science-school',
+    note: 'The water cycle, infiltration, groundwater and the movement of water through landscapes.',
+    topics: ['Hydrosphere', 'Topography'],
+  },
+  {
+    org: 'British Geological Survey',
+    title: 'Geological processes and landforms',
+    url: 'https://www.bgs.ac.uk/',
+    note: 'Reference material on weathering, erosion, deposition and landscape evolution.',
+    topics: ['Geology', 'Landforms'],
+  },
+]
