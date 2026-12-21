@@ -370,16 +370,16 @@ export function SoilFormation() {
   }
 
   return (
-    <section id="soil-formation" data-section="05" className="relative bg-forest-deep text-cream">
+    <section id="soil-formation" data-section="05" className="on-dark relative isolate bg-forest-deep text-cream">
       <span id="formation" className="pointer-events-none absolute left-0 top-0 h-px w-px" aria-hidden />
       <div ref={ref} className="relative h-[430vh]">
-        <div className="sticky top-0 h-[100svh] overflow-hidden bg-forest-deep">
+        <div className="sticky top-0 h-[100svh] overflow-clip bg-forest-deep">
           <div className="absolute inset-0 lg:left-[38%]">
             <SoilScene stage={stage} />
           </div>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/55 to-transparent lg:bg-gradient-to-r lg:from-forest-deep lg:via-forest-deep/80 lg:to-transparent" />
+          <div className="pointer-events-none absolute inset-0 z-10 story-scrim" />
 
-          <div className="shell relative flex h-full flex-col justify-end pb-32 pt-24 lg:justify-center lg:pb-28">
+          <div className="shell relative z-20 flex h-full flex-col justify-end pb-32 pt-24 lg:justify-center lg:pb-28">
             <div className="max-w-xl lg:max-w-[38%]">
               <div className="flex items-center gap-3">
                 <span className="label text-sand">05</span>
@@ -426,7 +426,7 @@ export function SoilFormation() {
           </div>
 
           {/* Stage rail */}
-          <div className="absolute inset-x-0 bottom-0 border-t border-cream/15 bg-forest-deep/70 backdrop-blur-sm">
+          <div className="absolute inset-x-0 bottom-0 z-30 border-t border-cream/15 bg-forest-deep/70 backdrop-blur-sm">
             <div className="shell flex items-center gap-4 py-3">
               <span className="label hidden shrink-0 text-cream/35 sm:block">Timeline</span>
               <div className="hide-scrollbar flex flex-1 items-center gap-1 overflow-x-auto">

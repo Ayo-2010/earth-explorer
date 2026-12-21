@@ -67,7 +67,10 @@
   body {
     @apply bg-cream text-ink font-body antialiased;
     font-feature-settings: 'kern' 1, 'liga' 1, 'calt' 1;
+    /* `clip` keeps horizontal bleed contained without turning <body> into a
+       scroll container (which would break position: sticky). */
     overflow-x: hidden;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
   }
 
@@ -330,6 +333,78 @@
 
   .edge-fade-x {
     mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  }
+
+  /*
+   * Story-layer scale (each scroll story is its own stacking context via
+   * `isolate`; keep this order inside it):
+   *   0  scene canvas / SVG
+   *   10 scrim (this gradient)
+   *   15 3D <Html> labels (drei zIndexRange) — above the scrim, below copy so
+   *      text always stays readable if a label drifts behind it on phones
+   *   20 story copy
+   *   25 (spare)
+   *   30 selected-feature panel, timeline / phase rail
+   * Header 50, search dialog 80, skip link 100 sit above every section.
+   *
+   * A local scrim protects only the copy column and fades to fully
+   * transparent well before the edge of the scene, instead of washing
+   * the whole illustration in a flat dark veil.
+   *
+   * The tail holds a near-zero alpha (0.004 ≈ 1/255) instead of exactly 0:
+   * Chromium can split a transparent-tailed gradient into separate tiles
+   * over a WebGL canvas, leaving a faint vertical seam. Keeping the layer
+   * continuous avoids that.
+   */
+  .story-scrim {
+    background-image: linear-gradient(
+      to top,
+      #0a1c18 0%,
+      rgba(10, 28, 24, 0.94) 24%,
+      rgba(10, 28, 24, 0.6) 45%,
+      rgba(10, 28, 24, 0.18) 62%,
+      rgba(10, 28, 24, 0.004) 74%,
+      rgba(10, 28, 24, 0.004) 100%
+    );
+  }
+  @media (min-width: 1024px) {
+    .story-scrim {
+      background-image: linear-gradient(
+        to right,
+        #0a1c18 0%,
+        #0a1c18 28%,
+        rgba(10, 28, 24, 0.96) 37%,
+        rgba(10, 28, 24, 0.62) 44%,
+        rgba(10, 28, 24, 0.22) 50%,
+        rgba(10, 28, 24, 0.004) 57%,
+        rgba(10, 28, 24, 0.004) 100%
+      );
+    }
+  }
+
+  /* Hero: solid behind the copy column, clear over the planet on the right. */
+  .hero-scrim {
+    background-image: linear-gradient(
+      to right,
+      #0a1c18 0%,
+      rgba(10, 28, 24, 0.94) 30%,
+      rgba(10, 28, 24, 0.6) 58%,
+      rgba(10, 28, 24, 0.004) 82%,
+      rgba(10, 28, 24, 0.004) 100%
+    );
+  }
+  @media (min-width: 1024px) {
+    .hero-scrim {
+      background-image: linear-gradient(
+        to right,
+        #0a1c18 0%,
+        rgba(10, 28, 24, 0.97) 30%,
+        rgba(10, 28, 24, 0.82) 41%,
+        rgba(10, 28, 24, 0.42) 53%,
+        rgba(10, 28, 24, 0.004) 67%,
+        rgba(10, 28, 24, 0.004) 100%
+      );
+    }
   }
 
   .perspective {

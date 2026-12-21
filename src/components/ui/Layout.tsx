@@ -94,7 +94,7 @@ export function Figure({
           </span>
         </figcaption>
       )}
-      <div className={cn(!bare && 'overflow-hidden')}>{children}</div>
+      <div className={cn(!bare && 'overflow-clip')}>{children}</div>
       {caption && (
         <div
           className={cn(

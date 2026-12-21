@@ -170,7 +170,7 @@ function Labels({
             position={[label.x * HALF, Math.max(0.02, y) + 0.08, label.z * HALF]}
             center
             distanceFactor={pins ? undefined : 6.5 * fit * labelScale}
-            zIndexRange={[30, 0]}
+            zIndexRange={[15, 15]}
           >
             {pins ? (
               // Narrow canvases: compact numbered pins pinned to the feature

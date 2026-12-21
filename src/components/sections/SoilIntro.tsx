@@ -303,14 +303,14 @@ export function SoilIntro() {
   const bodyOpacity = Math.min(1, Math.max(0, (progress - 0.42) * 3))
 
   return (
-    <section id="soil-intro" data-section="04" className="relative bg-cream text-ink">
+    <section id="soil-intro" data-section="04" className="relative isolate bg-cream text-ink">
       <div ref={ref} className="relative h-[230vh]">
-        <div className="sticky top-0 h-[100svh] overflow-hidden bg-forest-deep text-cream">
+        <div className="sticky top-0 h-[100svh] overflow-clip bg-forest-deep text-cream">
           <LandscapeScene p={progress} />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-deep/85 via-forest-deep/25 to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-forest-deep/80 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-forest-deep/85 via-forest-deep/25 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-48 bg-gradient-to-t from-forest-deep/80 to-transparent" />
 
-          <div className="shell relative flex h-full flex-col justify-center pb-16 pt-20">
+          <div className="shell relative z-20 flex h-full flex-col justify-center pb-16 pt-20">
             <div style={{ opacity: headlineOpacity, transform: `translateY(${-progress * 40}px)` }} className="max-w-2xl">
               <div className="flex items-center gap-3">
                 <span className="label text-sand">04</span>

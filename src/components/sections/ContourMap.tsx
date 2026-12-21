@@ -3,7 +3,7 @@ import { Check, Move, RotateCcw, X } from 'lucide-react'
 import { CONTOUR_CHALLENGE, CONTOUR_RULES } from '@/data/topography'
 import { QUIZZES } from '@/data/quizzes'
 import { hillContours, hillHeight } from '@/lib/contours'
-import { useScrollProgress } from '@/lib/hooks'
+import { useMediaQuery, useScrollProgress } from '@/lib/hooks'
 import { ContourScene } from '@/three/ContourScene'
 import { Quiz } from '@/components/ui/Quiz'
 import { cn } from '@/lib/utils'
@@ -597,23 +597,27 @@ export function ContourMap() {
   const { ref, progress, progressRef } = useScrollProgress<HTMLDivElement>()
   const phaseIndex = progress < 0.3 ? 0 : progress < 0.62 ? 1 : 2
   const phase = STORY[phaseIndex]
+  // In-scene labels are desktop-only; below lg the copy overlays the canvas
+  // and the two named callouts would clip against the screen edges.
+  const desktop = useMediaQuery('(min-width: 1024px)')
   const topoQuiz = QUIZZES.find((q) => q.id === 'topography')!
 
   return (
-    <section id="contours" data-section="11" className="relative bg-forest-deep text-cream">
+    <section id="contours" data-section="11" className="on-dark relative isolate bg-forest-deep text-cream">
       <div ref={ref} className="relative h-[250vh]">
-        <div className="sticky top-0 h-[100svh] overflow-hidden bg-forest-deep">
+        <div className="sticky top-0 h-[100svh] overflow-clip bg-forest-deep">
           <div className="absolute inset-0 lg:left-[32%]">
             <ContourScene
               progressRef={progressRef}
               story
+              showLabels={desktop}
               className="h-full w-full"
               label="Contour lines of a hill lifting from a flat map into a three-dimensional landscape as the camera tilts"
             />
           </div>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/55 to-transparent lg:bg-gradient-to-r lg:from-forest-deep lg:via-forest-deep/80 lg:to-transparent" />
+          <div className="pointer-events-none absolute inset-0 z-10 story-scrim" />
 
-          <div className="shell pointer-events-none relative flex h-full flex-col justify-end pb-24 pt-24 lg:justify-center">
+          <div className="shell pointer-events-none relative z-20 flex h-full flex-col justify-end pb-24 pt-24 lg:justify-center">
             <div className="max-w-xl lg:max-w-[36%]">
               <div className="flex items-center gap-3">
                 <span className="label text-sand">11</span>
@@ -633,7 +637,7 @@ export function ContourMap() {
             </div>
           </div>
 
-          <div className="absolute inset-x-0 bottom-0 border-t border-cream/15 bg-forest-deep/70 backdrop-blur-sm">
+          <div className="absolute inset-x-0 bottom-0 z-30 border-t border-cream/15 bg-forest-deep/70 backdrop-blur-sm">
             <div className="shell flex items-center justify-between gap-4 py-3">
               <div className="flex items-center gap-2">
                 {STORY.map((p, i) => (

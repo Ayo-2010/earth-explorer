@@ -16,17 +16,18 @@ export function Hero() {
   }
 
   return (
-    <section ref={ref} className="relative h-[150vh] bg-forest-deep text-cream" aria-label="Introduction">
-      <div className="sticky top-0 h-screen overflow-hidden">
+    <section ref={ref} className="relative isolate h-[150vh] bg-forest-deep text-cream" aria-label="Introduction">
+      <div className="sticky top-0 h-screen overflow-clip">
         {/* Deep-space ground */}
-        <div className="absolute inset-0" aria-hidden>
+        <div className="absolute inset-0 z-0" aria-hidden>
           <div className="absolute inset-0 bg-[radial-gradient(120%_90%_at_72%_38%,#163c33_0%,#0d2721_42%,#071612_100%)]" />
           <div className="absolute inset-0 opacity-[0.16] [background-image:radial-gradient(rgba(244,240,231,0.5)_0.5px,transparent_0.5px)] [background-size:26px_26px] [mask-image:radial-gradient(80%_70%_at_70%_40%,black,transparent)]" />
           <div className="absolute -right-[20%] top-1/2 h-[80vh] w-[80vh] -translate-y-1/2 rounded-full bg-sky/[0.07] blur-[90px]" />
         </div>
 
-        {/* Earth */}
-        <div className="absolute inset-y-0 right-[-28%] w-[120%] sm:right-[-18%] sm:w-[92%] lg:right-[-6%] lg:w-[64%]">
+        {/* Earth — full-bleed canvas; the globe itself is offset to the right in EarthModel
+            so the zooming planet is never cut by a wrapper's right edge. */}
+        <div className="pointer-events-none absolute inset-0 z-10">
           <EarthCanvas
             className="h-full w-full"
             radius={1.62}
@@ -38,11 +39,11 @@ export function Hero() {
             ariaLabel="A slowly rotating 3D Earth lit from one side, with clouds and a thin blue atmosphere"
           />
         </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-forest-deep via-forest-deep/80 to-transparent lg:via-forest-deep/45" aria-hidden />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-forest-deep to-transparent" aria-hidden />
+        <div className="pointer-events-none absolute inset-0 z-20 hero-scrim" aria-hidden />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-40 bg-gradient-to-t from-forest-deep to-transparent" aria-hidden />
 
         {/* Copy */}
-        <div className="shell relative z-10 flex h-full flex-col justify-center pb-24 pt-24 sm:pb-28">
+        <div className="shell relative z-30 flex h-full flex-col justify-center pb-24 pt-24 sm:pb-28">
           <div className="max-w-3xl" style={textStyle}>
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -102,7 +103,7 @@ export function Hero() {
         </div>
 
         {/* Bottom telemetry */}
-        <div className="absolute inset-x-0 bottom-0 z-10">
+        <div className="absolute inset-x-0 bottom-0 z-30">
           <div className="shell">
             <div className="flex items-end justify-between gap-6 border-t border-cream/15 py-5">
               <div className="flex items-center gap-6">
@@ -128,7 +129,7 @@ export function Hero() {
         </div>
 
         {/* Side rule */}
-        <div className="absolute left-6 top-1/2 hidden -translate-y-1/2 xl:block" aria-hidden>
+        <div className="absolute left-6 top-1/2 z-30 hidden -translate-y-1/2 xl:block" aria-hidden>
           <div className="flex flex-col items-center gap-3">
             <span className="h-16 w-px bg-cream/15" />
             <span className={cn('vertical-rl label text-cream/25')}>Earth · 2026</span>

@@ -60,7 +60,13 @@ function HillSurface() {
   )
 }
 
-function ContourGroup({ progressRef }: { progressRef?: React.MutableRefObject<number> }) {
+function ContourGroup({
+  progressRef,
+  showLabels = true,
+}: {
+  progressRef?: React.MutableRefObject<number>
+  showLabels?: boolean
+}) {
   const group = useRef<THREE.Group>(null)
   const { normal, index } = useContourGeometry()
   const reduced = useReducedMotion()
@@ -82,16 +88,20 @@ function ContourGroup({ progressRef }: { progressRef?: React.MutableRefObject<nu
       <lineSegments geometry={index}>
         <lineBasicMaterial color="#f4f0e7" transparent opacity={0.95} />
       </lineSegments>
-      <Html position={[-0.58, 0.98, 0.12]} center distanceFactor={7}>
-        <div className="pointer-events-none whitespace-nowrap rounded-full border border-sand/40 bg-forest/80 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-sand backdrop-blur-sm">
-          Summit · 397 m
-        </div>
-      </Html>
-      <Html position={[0.18, 0.32, 1.19]} center distanceFactor={7}>
-        <div className="pointer-events-none whitespace-nowrap rounded-full border border-cream/25 bg-forest/70 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/80 backdrop-blur-sm">
-          120 m contour
-        </div>
-      </Html>
+      {showLabels && (
+        <>
+          <Html position={[-0.58, 0.98, 0.12]} center distanceFactor={7} zIndexRange={[15, 15]}>
+            <div className="pointer-events-none whitespace-nowrap rounded-full border border-sand/40 bg-forest/80 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-sand backdrop-blur-sm">
+              Summit · 397 m
+            </div>
+          </Html>
+          <Html position={[0.18, 0.32, 1.19]} center distanceFactor={7} zIndexRange={[15, 15]}>
+            <div className="pointer-events-none whitespace-nowrap rounded-full border border-cream/25 bg-forest/70 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-cream/80 backdrop-blur-sm">
+              120 m contour
+            </div>
+          </Html>
+        </>
+      )}
     </group>
   )
 }
@@ -116,12 +126,14 @@ export function ContourScene({
   className,
   story = true,
   interactive = false,
+  showLabels = true,
   label = 'Contour lines lifting from a flat map into a three-dimensional hill',
 }: {
   progressRef?: React.MutableRefObject<number>
   className?: string
   story?: boolean
   interactive?: boolean
+  showLabels?: boolean
   label?: string
 }) {
   const reduced = useReducedMotion()
@@ -140,7 +152,7 @@ export function ContourScene({
         >
           <ambientLight intensity={0.85} />
           <directionalLight position={[4, 6, 3]} intensity={1.5} color="#fff0d6" />
-          <ContourGroup progressRef={progressRef} />
+          <ContourGroup progressRef={progressRef} showLabels={showLabels} />
           {story && !reduced && <StoryCamera progressRef={progressRef} />}
           {interactive && (
             <Controls

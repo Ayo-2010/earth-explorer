@@ -64,7 +64,7 @@ export function Planet() {
   const quiz = QUIZZES.find((q) => q.id === 'planet')!
 
   return (
-    <section id="planet" data-section="01" className="relative overflow-hidden bg-forest text-cream">
+    <section id="planet" data-section="01" className="on-dark relative isolate overflow-clip bg-forest text-cream">
       <div className="pointer-events-none absolute inset-0 opacity-[0.04] contour-bg-cream" aria-hidden />
       <div className="shell relative pt-16 sm:pt-24">
         <SectionHeader

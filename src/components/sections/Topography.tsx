@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { Compass, MoveUpRight, X } from 'lucide-react'
 import { TERRAIN_LABELS, type TerrainLabel } from '@/lib/contours'
 import { TOPO_CONCEPTS } from '@/data/topography'
-import { useScrollProgress } from '@/lib/hooks'
+import { useMediaQuery, useScrollProgress } from '@/lib/hooks'
 import { TerrainScene } from '@/three/TerrainScene'
 import { Reveal } from '@/components/ui/Reveal'
 import { cn } from '@/lib/utils'
@@ -123,26 +123,30 @@ export function Topography() {
   const phaseIndex = progress < 0.3 ? 0 : progress < 0.62 ? 1 : 2
   const phase = PHASES[phaseIndex]
   const showLabels = progress > 0.78
+  // Below lg the copy sits over the canvas, so the in-scene labels are
+  // desktop-only; the named chips under the copy remain the way to select
+  // a feature on phones and tablets.
+  const desktop = useMediaQuery('(min-width: 1024px)')
 
   return (
-    <section id="terrain" data-section="09" className="relative bg-forest-deep text-cream">
+    <section id="terrain" data-section="09" className="on-dark relative isolate bg-forest-deep text-cream">
       <span id="reading" className="pointer-events-none absolute left-0 top-0 h-px w-px" aria-hidden />
       <div ref={ref} className="relative h-[330vh]">
-        <div className="sticky top-0 h-[100svh] overflow-hidden bg-forest-deep">
+        <div className="sticky top-0 h-[100svh] overflow-clip bg-forest-deep">
           <div className="absolute inset-0 lg:left-[26%]">
             <TerrainScene
               progressRef={progressRef}
               story
-              showLabels={showLabels}
+              showLabels={showLabels && desktop}
               activeId={active?.id}
               onSelect={(id) => setActive(TERRAIN_LABELS.find((l) => l.id === id) ?? null)}
               label="3D terrain model rising from a low plain into a mountain ridge, river valley and lowland plain, with contour lines appearing across the surface"
               className="h-full w-full"
             />
           </div>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-deep via-forest-deep/55 to-transparent lg:bg-gradient-to-r lg:from-forest-deep lg:via-forest-deep/75 lg:to-transparent" />
+          <div className="pointer-events-none absolute inset-0 z-10 story-scrim" />
 
-          <div className="shell pointer-events-none relative flex h-full flex-col justify-end pb-32 pt-24 lg:justify-center lg:pb-24">
+          <div className="shell pointer-events-none relative z-20 flex h-full flex-col justify-end pb-32 pt-24 lg:justify-center lg:pb-24">
             <div className="max-w-xl lg:max-w-[36%]">
               <div className="flex items-center gap-3">
                 <span className="label text-sand">09</span>
@@ -180,7 +184,7 @@ export function Topography() {
 
           {/* Selected feature */}
           {active && (
-            <div className="pointer-events-auto absolute bottom-24 right-4 z-20 w-[300px] max-w-[calc(100%-2rem)] border border-cream/20 bg-forest/95 p-4 backdrop-blur-sm sm:right-8 sm:w-[340px]">
+            <div className="pointer-events-auto absolute bottom-24 right-4 z-30 w-[300px] max-w-[calc(100%-2rem)] border border-cream/20 bg-forest/95 p-4 backdrop-blur-sm sm:right-8 sm:w-[340px]">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="label text-sand">{active.kind}</div>
@@ -208,7 +212,7 @@ export function Topography() {
           )}
 
           {/* Phase rail */}
-          <div className="absolute inset-x-0 bottom-0 border-t border-cream/15 bg-forest-deep/70 backdrop-blur-sm">
+          <div className="absolute inset-x-0 bottom-0 z-30 border-t border-cream/15 bg-forest-deep/70 backdrop-blur-sm">
             <div className="shell flex items-center gap-4 py-3">
               <span className="label hidden shrink-0 text-cream/35 sm:block">Reading the land</span>
               <div className="flex flex-1 items-center gap-2">

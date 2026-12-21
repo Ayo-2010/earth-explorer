@@ -32,8 +32,27 @@ function EarthCutaway({ stage, zoom }: { stage: number; zoom: number }) {
     { id: 'inner-core', text: 'INNER CORE', sub: '5,150 – 6,371 km', angle: -24, r: 72 },
   ]
 
+  const feather = clamp((zoom - 1.2) / 1.2, 0, 1)
+  // At higher zoom the scaled cutaway fills the SVG box and gets cut by its
+  // straight edges. Feather the outer ring of the box so the zoom dissolves
+  // into the page background instead of hitting a hard frame.
+  const maskStart = Math.round(100 - feather * 11)
+  const featherMask =
+    feather > 0.01
+      ? {
+          WebkitMaskImage: `radial-gradient(closest-side, #000 ${maskStart}%, transparent 100%)`,
+          maskImage: `radial-gradient(closest-side, #000 ${maskStart}%, transparent 100%)`,
+        }
+      : undefined
+
   return (
-    <svg viewBox="0 0 600 600" className="h-full w-full" role="img" aria-label="Cross-section of Earth showing the crust, mantle, liquid outer core and solid inner core">
+    <svg
+      viewBox="0 0 600 600"
+      className="h-full w-full"
+      style={featherMask}
+      role="img"
+      aria-label="Cross-section of Earth showing the crust, mantle, liquid outer core and solid inner core"
+    >
       <defs>
         <radialGradient id="g-mantle" cx="38%" cy="32%" r="80%">
           <stop offset="0%" stopColor="#c07a4b" />
@@ -269,7 +288,7 @@ export function Interior() {
   }
 
   return (
-    <section id="interior" data-section="02" className="relative bg-forest-deep text-cream">
+    <section id="interior" data-section="02" className="on-dark relative isolate bg-forest-deep text-cream">
       <div className="shell relative pt-16 sm:pt-24">
         <SectionHeader
           tone="dark"
@@ -291,7 +310,7 @@ export function Interior() {
       </div>
 
       <div ref={ref} className="relative mt-10 h-[520vh]">
-        <div className="sticky top-0 flex h-[100svh] flex-col overflow-hidden pt-[66px] lg:pt-[78px]">
+        <div className="sticky top-0 flex h-[100svh] flex-col overflow-clip pt-[66px] lg:pt-[78px]">
           {/* Mobile depth bar */}
           <div className="flex items-center justify-between border-y border-cream/15 px-5 py-2 lg:hidden">
             <div>

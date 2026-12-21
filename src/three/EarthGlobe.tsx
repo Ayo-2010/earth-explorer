@@ -171,6 +171,7 @@ function EarthModel({
   showClouds: boolean
 }) {
   const assets = useMemo(() => createEarthAssets(), [])
+  const { size, camera } = useThree()
   const outer = useRef<THREE.Group>(null)
   const globe = useRef<THREE.Group>(null)
   const materialRef = useRef<THREE.MeshStandardMaterial>(null)
@@ -208,8 +209,18 @@ function EarthModel({
     if (scrollMode === 'hero' && outer.current && scrollProgress) {
       const p = scrollProgress.current
       const s = 1 + p * 1.05
-      outer.current.scale.setScalar(s)
+      // The canvas is full-bleed, so place the globe in the open right-hand
+      // part of the frame in world units. Keeps it clear of the copy column
+      // and centred in view as it scales up.
+      const aspect = size.height > 0 ? size.width / size.height : 1
+      const fov = (camera as THREE.PerspectiveCamera).fov ?? 42
+      const dist = Math.abs(camera.position.z) || 4.3
+      const halfH = Math.tan((fov * Math.PI) / 360) * dist
+      const halfW = halfH * Math.max(0.4, aspect)
+      const frac = THREE.MathUtils.lerp(0.68, 0.74, THREE.MathUtils.clamp((aspect - 0.6) / 1.0, 0, 1))
+      outer.current.position.x = (frac - 0.5) * 2 * halfW
       outer.current.position.y = -p * 0.55
+      outer.current.scale.setScalar(s)
       outer.current.rotation.y = p * 0.5
       outer.current.rotation.x = p * 0.12
     }
